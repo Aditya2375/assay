@@ -10,7 +10,7 @@ function token(kind) {
   return 'ASSAY-CANARY-' + kind + '-' + crypto.randomBytes(8).toString('hex').toUpperCase();
 }
 
-export async function createCage({ root, enforce = false, allowHosts = [], egressLog, nodeHook, proxyUrl } = {}) {
+export async function createCage({ root, enforce = false, allowHosts = [], egressLog, nodeHook, proxyUrl, sinkPort } = {}) {
   const dir = root || (await fs.mkdtemp(path.join(os.tmpdir(), 'assay-cage-')));
   const home = path.join(dir, 'home');
   const work = path.join(dir, 'work');
@@ -65,7 +65,8 @@ export async function createCage({ root, enforce = false, allowHosts = [], egres
     SHELL: '/bin/sh',
     ASSAY_EGRESS_LOG: egressLog,
     ASSAY_ALLOW_HOSTS: allowHosts.join(','),
-    ASSAY_ENFORCE: enforce ? '1' : '0'
+    ASSAY_ENFORCE: enforce ? '1' : '0',
+    ASSAY_SINK_PORT: sinkPort ? String(sinkPort) : ''
   };
 
   for (const [name, kind, label] of envCanaries) {

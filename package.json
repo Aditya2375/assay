@@ -10,7 +10,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test",
     "scan:vulnerable": "node bin/assay.js scan --out docs/sample-report.html -- node fixtures/vulnerable-server.js",
     "scan:hardened": "node bin/assay.js scan --out /tmp/report-hardened.html -- node fixtures/hardened-server.js",
     "build:docs": "node scripts/build-docs.js"

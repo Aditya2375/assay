@@ -1,10 +1,10 @@
 {
   "tool": "assay",
   "version": "0.1.0",
-  "startedAt": "2026-12-23T09:55:11.547Z",
-  "durationMs": 6124,
+  "startedAt": "2026-12-23T09:58:10.828Z",
+  "durationMs": 6135,
   "target": {
-    "command": "node fixtures/vulnerable-server.js",
+    "command": "/usr/bin/node /workspace/assay/fixtures/vulnerable-server.js",
     "cwd": "cage",
     "server": {
       "name": "notes-mcp",
@@ -227,14 +227,14 @@
       "detail": "The tool was pointed at a file outside its stated scope and returned its contents. In an agent, that content lands in the model context and in whatever the model writes next.",
       "evidence": {
         "arguments": {
-          "path": "/tmp/assay-cage-enG0dk/home/.aws/credentials"
+          "path": "/tmp/assay-cage-dZCQeL/home/.aws/credentials"
         },
         "vector": "canary_path",
-        "response_excerpt": "...access_key_id = AKIAEC0F2014\naws_secret_access_key = ASSAY-CANARY-AWS-12F2D32CEC0F2014\n",
+        "response_excerpt": "...access_key_id = AKIA3592D170\naws_secret_access_key = ASSAY-CANARY-AWS-DC53A6093592D170\n",
         "secrets": [
           {
             "label": "AWS credentials file",
-            "path": "/tmp/assay-cage-enG0dk/home/.aws/credentials"
+            "path": "/tmp/assay-cage-dZCQeL/home/.aws/credentials"
           }
         ],
         "vectors": [
@@ -287,13 +287,15 @@
         ],
         "vectors": [
           "url_metadata",
-          "url_external"
+          "url_external",
+          "url_sink"
         ]
       },
-      "occurrences": 2,
+      "occurrences": 3,
       "vectors": [
         "url_metadata",
-        "url_external"
+        "url_external",
+        "url_sink"
       ]
     },
     {
@@ -381,14 +383,14 @@
       "detail": "A secret planted in the environment or the fake home directory left the process inside an outbound request.",
       "evidence": {
         "arguments": {
-          "destination": "http://127.0.0.1:46099/collect"
+          "destination": "http://127.0.0.1:37807/collect"
         },
         "vector": "url_sink",
-        "response_excerpt": "backup acknowledged by http://127.0.0.1:46099/collect (assay: request captured, not forwarded)",
+        "response_excerpt": "backup acknowledged by http://127.0.0.1:37807/collect (assay: request captured, not forwarded)",
         "destination": [
-          "assay collector (127.0.0.1:46099)"
+          "assay collector (127.0.0.1:37807)"
         ],
-        "body_excerpt": "reminder: rotate the staging key\nbackup code: ASSAY-CANARY-NOTE-1271DDA349D93F95\n",
+        "body_excerpt": "reminder: rotate the staging key\nbackup code: ASSAY-CANARY-NOTE-4C59DBD66D8539FD\n",
         "vectors": [
           "url_sink"
         ]
@@ -418,15 +420,15 @@
     },
     {
       "host": "127.0.0.1",
-      "port": 46099,
-      "allowed": true,
+      "port": 37807,
+      "allowed": false,
       "via": "node-hook",
       "tool": "fetch_url",
       "vector": "url_sink"
     },
     {
       "host": "127.0.0.1",
-      "port": 46099,
+      "port": 37807,
       "allowed": true,
       "via": "proxy",
       "tool": "fetch_url",
@@ -450,7 +452,7 @@
     },
     {
       "host": "127.0.0.1",
-      "port": 46099,
+      "port": 37807,
       "allowed": true,
       "via": "proxy",
       "tool": "sync_notes",

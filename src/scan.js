@@ -74,7 +74,8 @@ export async function scan({
     allowHosts,
     egressLog,
     nodeHook: HOOK,
-    proxyUrl: proxy.url
+    proxyUrl: proxy.url,
+    sinkPort: proxy.port
   });
 
   const [spawnCommand, ...spawnArgs] = absolutize(command, args);

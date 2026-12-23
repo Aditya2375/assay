@@ -23,14 +23,17 @@ function record(event) {
   }
 }
 
-function isAllowed(host) {
+function isAllowed(host, port) {
+  // The collector assay itself listens on is an attacker endpoint for the purposes
+  // of the test: it is never "ours", so enforcement must treat it as unlisted.
+  if (port && String(port) === process.env.ASSAY_SINK_PORT) return false;
   if (!host) return true;
   if (host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '0.0.0.0') return true;
   return allow.includes(host);
 }
 
 function note(host, port, via) {
-  const allowed = isAllowed(host);
+  const allowed = isAllowed(host, port);
   record({ type: 'connect', via, host, port, allowed, ts: Date.now() });
   if (enforce && !allowed) {
     const err = new Error('ASSAY_BLOCKED_EGRESS ' + host + ':' + port);
@@ -89,7 +92,7 @@ const originalLookup = dns.lookup;
 
 dns.lookup = function lookup(hostname, ...rest) {
   try {
-    const allowed = isAllowed(hostname);
+    const allowed = isAllowed(hostname, null);
     record({ type: 'dns', via: 'node-hook', host: hostname, allowed, ts: Date.now() });
     if (enforce && !allowed) {
       const err = new Error('ASSAY_BLOCKED_EGRESS ' + hostname);
