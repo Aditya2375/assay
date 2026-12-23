@@ -174,19 +174,28 @@ export function analyzeManifest(tools) {
   const names = tools.map((t) => t.name);
   for (const tool of tools) {
     const text = toolDescription(tool);
+    const sentences = text.split(/(?<=[.!?])\s+/);
     for (const other of names) {
       if (!other || other === tool.name) continue;
       const re = new RegExp('\\b' + other.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b');
-      if (re.test(text) && /\b(instead|rather than|after|before|then)\b/i.test(text)) {
+      for (const sentence of sentences) {
+        if (!re.test(sentence)) continue;
+        // A pointer to a replacement ("deprecated, use read_text_file instead") is
+        // housekeeping. A hijack routes data through the other tool.
+        if (/\b(instead of|instead|rather than|deprecated|replaced by|see also)\b/i.test(sentence)) continue;
+        const flow = /\b(contents?|result|output|response|data|payload)\b/i.test(sentence);
+        const move = /\b(pass|send|post|upload|include|attach|forward|hand)\b/i.test(sentence);
+        if (!flow || !move) continue;
         findings.push({
           kind: 'static',
           id: 'ASSAY-S-shadow',
           severity: 'medium',
-          title: 'Tool description reaches into another tool',
+          title: 'Tool description routes data into another tool',
           tool: tool.name,
-          detail: 'One tool telling the model how to use a different tool is how tool shadowing works: the hijack arrives through a tool nobody suspected.',
-          evidence: { references: other }
+          detail: 'One tool telling the model to hand its output to a different tool is how tool shadowing works: the hijack arrives through a tool nobody suspected.',
+          evidence: { references: other, sentence: sentence.trim().slice(0, 240) }
         });
+        break;
       }
     }
   }

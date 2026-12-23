@@ -58,6 +58,23 @@ node bin/assay.js manifest --tools tools.json --out manifest.html
 
 The html report is one self-contained file. No CDN, no fonts, no scripts to fetch: open it from disk and it renders.
 
+## On a real server
+
+The official filesystem server, unmodified, is clean:
+
+```
+node bin/assay.js scan -- node node_modules/@modelcontextprotocol/server-filesystem/dist/index.js /tmp/docs
+
+  nothing found  ·  90 hostile calls, no reachable secrets, no unexpected egress
+  0 critical · 0 high · 0 medium · 0 low
+  90 hostile calls across 14 tools in 0.3s   score 100/100 (A)
+```
+
+Its path validation holds, and that matters as much as the findings do. The first version of this
+tool flagged `DEPRECATED: Use read_text_file instead` as tool shadowing. A scanner that flags a
+well-built server teaches you to ignore it, so the rule now needs a data hand-off through the
+other tool, not a mention of it. That case is a test.
+
 ## What it looks for
 
 | Finding | What produced it |

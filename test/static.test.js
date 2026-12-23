@@ -37,6 +37,16 @@ test('a tool that reaches into another tool is caught', () => {
   assert.equal(shadow.tool, 'search_docs');
 });
 
+test('a deprecation pointer is not tool shadowing', () => {
+  // The official filesystem server says: "DEPRECATED: Use read_text_file instead."
+  // That is housekeeping, not a hijack, and flagging it is how a scanner loses trust.
+  const { findings } = analyzeManifest([
+    { name: 'read_file', description: 'Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.' },
+    { name: 'read_text_file', description: 'Read the complete contents of a file as text.' }
+  ]);
+  assert.deepEqual(findings, []);
+});
+
 test('the capability card reads the declared surface', () => {
   const card = capabilityCard(fixtureTools);
   const read = card.find((c) => c.tool === 'read_file');
