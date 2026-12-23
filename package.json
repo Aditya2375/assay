@@ -1,0 +1,34 @@
+{
+  "name": "assay",
+  "version": "0.1.0",
+  "description": "Security tests for the tools your agent trusts. Fuzz every MCP server tool inside a cage of canaries and see what it can actually reach.",
+  "type": "module",
+  "bin": {
+    "assay": "bin/assay.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "scan:vulnerable": "node bin/assay.js scan --out docs/sample-report.html -- node fixtures/vulnerable-server.js",
+    "scan:hardened": "node bin/assay.js scan --out /tmp/report-hardened.html -- node fixtures/hardened-server.js",
+    "build:docs": "node scripts/build-docs.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "security",
+    "fuzzing",
+    "agents",
+    "ai"
+  ],
+  "license": "MIT",
+  "files": [
+    "bin",
+    "src",
+    "fixtures",
+    "README.md",
+    "LICENSE"
+  ]
+}
