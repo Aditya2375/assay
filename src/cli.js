@@ -7,7 +7,7 @@ import { renderHtml } from './report.js';
 import { analyzeManifest } from './static.js';
 import { riskScore, grade, countBySeverity } from './oracles.js';
 
-const useColor = process.stdout.isTTY && !process.env.NO_COLOR;
+const useColor = (process.stdout.isTTY || process.env.ASSAY_COLOR === '1') && !process.env.NO_COLOR;
 const paint = (code) => (text) => (useColor ? '\x1b[' + code + 'm' + text + '\x1b[0m' : String(text));
 const bold = paint('1');
 const dim = paint('2');
@@ -136,7 +136,8 @@ function printFindings(findings) {
 
 async function cmdScan(argv) {
   const opts = parseScan(argv);
-  process.stdout.write('\n' + bold('assay') + dim(' 0.1.0') + dim('  ·  ' + [opts.command, ...opts.args].join(' ')) + '\n\n');
+  const shown = [opts.command, ...opts.args].join(' ').split(process.execPath).join('node');
+  process.stdout.write('\n' + bold('assay') + dim(' 0.1.0') + dim('  ·  ' + shown) + '\n\n');
 
   let calls = 0;
   const report = await scan({
